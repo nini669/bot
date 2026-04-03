@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: bot-rsshub
+    env: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CACHE_TYPE
+        value: memory
+      - key: CACHE_EXPIRE
+        value: "300"
+      - key: ACCESS_KEY
+        sync: false
+      - key: PUPPETEER_WS_ENDPOINT
+        sync: false
